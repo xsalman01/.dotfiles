@@ -1,5 +1,23 @@
 vim.keymap.set("n", "Q", "<nop>")
 
+-- Shebang
+local function add_shebang(line)
+  local first = vim.api.nvim_buf_get_lines(0, 0, 1, false)[1] or ""
+  if first:match("^#!") then
+    vim.api.nvim_buf_set_lines(0, 0, 1, false, { line })  -- replace existing shebang
+  else
+    vim.api.nvim_buf_set_lines(0, 0, 0, false, { line })  -- insert at top
+  end
+end
+
+vim.keymap.set("n", "<leader>!p", function()
+  add_shebang("#!/usr/bin/env python3")
+end, { desc = "Add Python shebang" })
+
+vim.keymap.set("n", "<leader>!b", function()
+  add_shebang("#!/usr/bin/env bash")
+end, { desc = "Add Bash shebang" })
+
 -- Tabs
 vim.keymap.set('n', '<Leader>1', '1gt', {desc = "go to first tab"})
 vim.keymap.set('n', '<Leader>2', '2gt', {desc = "go to second tab"})

@@ -3,6 +3,7 @@ high_contrast = false
 ui_scale = 1.0
 
 [audio]
+colorize_icons = false
 enable_notification_sounds = true
 enable_overdrive = false
 enable_power_sounds = true
@@ -41,7 +42,7 @@ order = [ "Main" ]
     enabled = true
     end = [ "active_window", "workspaces", "caffeine" ]
     font_family = "Hack Nerd Font Mono"
-    font_scale = 0.94999998807907104
+    font_scale = 0.9499999862164259
     font_weight = 400
     hover_highlight = false
     layer = "top"
@@ -111,7 +112,6 @@ refresh_minutes = 15
     use_event_reminders = true
 
 [control_center]
-circular_avatar = true
 hidden_tabs = []
 show_avatar_border = true
 show_session_button = true
@@ -164,6 +164,7 @@ auto_hide = false
 background_opacity = 0.87999999523162842
 border = "outline_variant"
 border_width = 0.0
+colorize_icons = false
 concave_edge_corners = true
 cross_axis_padding = 8
 enabled = false
@@ -366,11 +367,12 @@ temperature_day = 6500
 temperature_night = 4000
 
 [notification]
-background_opacity = 1.0
+background_opacity = 0.99999997764825821
 border = true
 border_color = "outline_variant"
 border_width = 1.0
 collapse_on_dismiss = true
+colorize_icons = false
 enable_daemon = true
 follow_focused_output = true
 history_retention_hours = 0
@@ -387,7 +389,7 @@ show_app_name = true
 width = 360
 
 [osd]
-background_opacity = 0.87999999523162842
+background_opacity = 0.87999998033046722
 border = true
 border_color = "outline_variant"
 border_width = 1.0
@@ -424,6 +426,9 @@ scale = 1.0
 color_range = "full"
 directory = "/home/dopeman/Videos/Captures"
 
+[plugin_settings."noctalia/wallhaven"]
+api_key = "u5YK0epHomK05ScobB88pRhj3G3Oe2jg"
+
 [plugins]
 auto_update = "all"
 enabled = [ "noctalia/kaomoji", "noctalia/screen_recorder", "noctalia/wallhaven" ]
@@ -441,10 +446,10 @@ enabled = [ "noctalia/kaomoji", "noctalia/screen_recorder", "noctalia/wallhaven"
     name = "community"
 
 [shell]
-app_icon_colorize = false
 avatar_path = "/home/dopeman/.dotfiles/noctalia/564048971_694026443739750_7900524044288229439_n.jpg"
 button_borders = false
 card_borders = false
+circular_avatar = true
 clipboard_auto_paste = "auto"
 clipboard_confirm_clear_history = true
 clipboard_enabled = true
@@ -465,9 +470,11 @@ offline_mode = false
 panel_anchor_bar = "Main"
 password_style = "random"
 polkit_agent = false
+polkit_colorize_icons = false
 popup_borders = false
 popup_shadows = false
 readline_shortcuts = false
+screen_time_colorize_icons = false
 screen_time_enabled = true
 settings_expand_all_groups = false
 settings_show_advanced = true
@@ -496,6 +503,7 @@ umbriel_overview_type_to_launch_enabled = false
     auto_paste = "auto"
     categories = false
     category_icons_only = false
+    colorize_icons = false
     compact = true
     default_view = "recent"
     fetch_exchange_rates = true
@@ -650,6 +658,7 @@ umbriel_overview_type_to_launch_enabled = false
     direction = "down"
 
     [shell.window_switcher]
+    colorize_icons = false
     current_workspace_only = false
     mru = false
     show_all_outputs = true
@@ -726,7 +735,7 @@ fill_color = ""
 fill_mode = "crop"
 per_monitor_directories = false
 transition = [ "fade", "wipe", "disc", "stripes", "zoom", "honeycomb" ]
-transition_duration = 1000.0
+transition_duration = 1000
 transition_on_startup = true
 
     [wallpaper.automation]
@@ -735,6 +744,15 @@ transition_on_startup = true
     order = "random"
     recursive = false
 
+    [wallpaper.default]
+    path = "/home/dopeman/.dotfiles/wallpapers/cherry-blossom.png"
+
+    [wallpaper.last]
+    path = "/home/dopeman/.dotfiles/wallpapers/cherry-blossom.png"
+
+    [wallpaper.monitors.HDMI-A-1]
+    path = "/home/dopeman/.dotfiles/wallpapers/cherry-blossom.png"
+
 [weather]
 effects = true
 enabled = true
@@ -742,6 +760,7 @@ refresh_minutes = 30
 unit = "metric"
 
 [widget.active_window]
+colorize_icons = false
 font_weight = 700
 icon_size = 14.0
 max_length = 260.0
@@ -825,15 +844,25 @@ type = "noctalia/screen_recorder:recorder"
 interactive = false
 type = "spacer"
 
+[widget.taskbar]
+colorize_icons = false
+
 [widget.temp]
 stat = "cpu_temp"
 type = "sysmon"
+
+[widget.tray]
+colorize_icons = false
 
 [widget.volume]
 show_label = false
 type = "volume"
 
+    [widget.volume.actions]
+    right = "exec uwsm app -- pwvucontrol"
+
 [widget.workspaces]
+colorize_icons = false
 hide_when_empty = true
 scale = 1.0
 show_icons = false

@@ -73,7 +73,7 @@ hl.window_rule({
 hl.window_rule({
     name  = "chrome-floating",
     float = true,
-    match = { class = "^chrome-" },
+    match = { class = "^chrome-.*$" },
 })
 
 -- Cursor/Electron floating dialogs
